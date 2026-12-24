@@ -1,6 +1,6 @@
 # Analytics Service (port 8088)
 
-Consomme les événements des autres services depuis Kafka, les historise (SQLite) et permet de les rejouer.
+Consomme les événements des autres services depuis Kafka, les historise (PostgreSQL) et permet de les rejouer.
 
 ## Contrat des événements
 Enveloppe : `{event_id, event_type, event_version, occurred_at, data}`.

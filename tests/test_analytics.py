@@ -1,4 +1,4 @@
-import json, os, tempfile, time, unittest
+import json, os, time, unittest
 
 from confluent_kafka import Consumer, Producer
 
@@ -20,7 +20,7 @@ class AnalyticsTest(unittest.TestCase):
         mock = Producer({"test.mock.num.brokers": 1})  # broker Kafka simulé
         broker = next(iter(mock.list_topics(timeout=10).brokers.values()))
         config.BOOTSTRAP = f"{broker.host}:{broker.port}"
-        config.DB_PATH = os.path.join(tempfile.mkdtemp(), "t.db")
+        config.DATABASE_URL = os.environ["TEST_DATABASE_URL"]
 
         def send(topic, body):
             mock.produce(topic, body if isinstance(body, bytes) else json.dumps(body).encode())
