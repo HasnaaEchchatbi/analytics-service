@@ -20,3 +20,6 @@ Tests : `python -m unittest discover -s tests -v`
 ## Limites
 Le replay reconstruit la base à partir de ce que Kafka conserve encore (7 à 30 jours ici).
 Les producteurs Orders, Payment et Shipping vers Kafka restent à ajouter.
+
+## PostgreSQL (avant docker compose up)
+`docker run -d --name analytics-db --network msoa-events -e POSTGRES_PASSWORD=msoa -e POSTGRES_DB=analytics -v analytics-pgdata:/var/lib/postgresql/data postgres:16`
